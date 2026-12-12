@@ -50,7 +50,7 @@ const NISTMatrix: React.FC<NISTMatrixProps> = ({ currentUser, onLogout }) => {
   const [page, setPage] = useState<PageView>('matrix');
 
   // ── Challenge state ───────────────────────────────────────────
-  // challenges: fetched from rtaf-api on mount — tags are mutable via TagEditor
+  // challenges: fetched from cdod-api on mount — tags are mutable via TagEditor
   const [challenges, setChallenges] = useState<Challenge[]>([]);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [challengeStore, setChallengeStore] = useState<ChallengeStore>({});
@@ -87,7 +87,7 @@ const NISTMatrix: React.FC<NISTMatrixProps> = ({ currentUser, onLogout }) => {
         setLoadError(null);
       })
       .catch((err) => {
-        console.error('Failed to fetch challenges from rtaf-api:', err);
+        console.error('Failed to fetch challenges from cdod-api:', err);
         setLoadError(err?.message ?? 'Failed to load challenges');
       });
   }, []);
@@ -170,7 +170,7 @@ const NISTMatrix: React.FC<NISTMatrixProps> = ({ currentUser, onLogout }) => {
         });
       }
 
-      // Persist to rtaf-api. Tags address NIST records by documentId,
+      // Persist to cdod-api. Tags address NIST records by documentId,
       // so translate sub_ids → nistDocumentIds first.
       if (!target.documentId) {
         console.warn('Challenge has no documentId — tags not persisted');
@@ -219,11 +219,11 @@ const NISTMatrix: React.FC<NISTMatrixProps> = ({ currentUser, onLogout }) => {
   );
 
   // ── Save new challenge ────────────────────────────────────────
-  // Creating challenges goes through rtaf-api admin (challenge-manage),
+  // Creating challenges goes through cdod-api admin (challenge-manage),
   // not this UI. Keep stub so ChallengeModal still compiles.
   const handleSaveChallenge = useCallback(
     async () => {
-      console.warn('Creating challenges from this UI is not supported. Use rtaf-api admin.');
+      console.warn('Creating challenges from this UI is not supported. Use cdod-api admin.');
     },
     []
   );

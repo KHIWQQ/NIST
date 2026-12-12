@@ -63,7 +63,7 @@ Font.register = origRegister; // restore
 
 // Build a richly-populated sample report so every panel renders.
 const sample = {
-  orgName: 'กรมเทคโนโลยีสารสนเทศและการสื่อสาร (ตัวอย่าง)',
+  orgName: 'องค์กรตัวอย่าง จำกัด (Example Org)',
   reportTitle: 'รายงานผลการตรวจสอบการรักษาความมั่นคงปลอดภัยทางไซเบอร์เชิงเทคนิค',
   logo: null,
   team: [

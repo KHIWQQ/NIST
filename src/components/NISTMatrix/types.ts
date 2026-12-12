@@ -20,7 +20,7 @@ export interface NistFunction {
 }
 
 // ── Challenge Types ───────────────────────────────────────────
-// Shape mirrors rtaf-api GET /api/challenges/fetch-all whitelist:
+// Shape mirrors cdod-api GET /api/challenges/fetch-all whitelist:
 // id, documentId, name, description, score, ctype, sub_type, answer_type
 
 export type ChallengeCType = 'JEO' | 'KOTH' | 'ATDF' | 'PRAC';

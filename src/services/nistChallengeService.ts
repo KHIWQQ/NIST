@@ -1,7 +1,7 @@
 import type { Challenge } from '../components/NISTMatrix/types';
 import { authService } from './auth';
 
-// Same-origin via Vite proxy (/api → rtaf-api). See vite.config.ts.
+// Same-origin via Vite proxy (/api → cdod-api). See vite.config.ts.
 const BASE = '';
 
 function authHeaders(): Record<string, string> {
@@ -19,8 +19,8 @@ async function ensureOk(res: Response, label: string): Promise<void> {
   throw new Error(`${label} failed: ${res.status} ${res.statusText}${body ? ' — ' + body.slice(0, 200) : ''}`);
 }
 
-// ── rtaf-api response shape (whitelisted by challenge-fetch.fetchAll) ──
-interface RtafChallenge {
+// ── cdod-api response shape (whitelisted by challenge-fetch.fetchAll) ──
+interface ApiChallenge {
   id: number;
   documentId?: string;
   name: string;
@@ -31,7 +31,7 @@ interface RtafChallenge {
   answer_type?: string | null;
 }
 
-function mapChallenge(raw: RtafChallenge): Challenge {
+function mapChallenge(raw: ApiChallenge): Challenge {
   return {
     id: raw.id,
     documentId: raw.documentId,
@@ -46,7 +46,7 @@ function mapChallenge(raw: RtafChallenge): Challenge {
 }
 
 // ── /nist-data/matrix response shape (see api-stage/nist-data) ──
-interface RtafMatrixSub {
+interface ApiMatrixSub {
   id: number;
   documentId: string;
   sub_id: string;       // human NIST id, e.g. "DE.CM-01" (matches data.ts)
@@ -54,8 +54,8 @@ interface RtafMatrixSub {
   challengeCount: number;
   challenges?: { documentId: string; name: string }[];
 }
-interface RtafMatrixCat { subcategories?: RtafMatrixSub[] }
-interface RtafMatrixFn { categories?: RtafMatrixCat[] }
+interface ApiMatrixCat { subcategories?: ApiMatrixSub[] }
+interface ApiMatrixFn { categories?: ApiMatrixCat[] }
 
 export interface NistMatrixMaps {
   // sub_id (e.g. "DE.CM-01") → NIST record documentId, used to translate
@@ -71,7 +71,7 @@ export const challengeService = {
       headers: { ...authHeaders() },
     });
     await ensureOk(res, 'fetchAll');
-    const json = (await res.json()) as { data?: RtafChallenge[] };
+    const json = (await res.json()) as { data?: ApiChallenge[] };
     return (json.data ?? []).map(mapChallenge);
   },
 
@@ -81,7 +81,7 @@ export const challengeService = {
       headers: { ...authHeaders() },
     });
     await ensureOk(res, 'fetchMatrix');
-    const json = (await res.json()) as { data?: RtafMatrixFn[] };
+    const json = (await res.json()) as { data?: ApiMatrixFn[] };
 
     const subIdToDocId: Record<string, string> = {};
     const challengeTags: Record<string, string[]> = {};
@@ -118,7 +118,7 @@ export const challengeService = {
     return { challenges: merged, subIdToDocId: maps.subIdToDocId };
   },
 
-  // ── Set a challenge's NIST tags (requires nist-data module on rtaf-api) ──
+  // ── Set a challenge's NIST tags (requires nist-data module on cdod-api) ──
   // Full replace: the PUT /link endpoint overwrites nist_datas with exactly
   // the given set. An empty array clears all tags. We deliberately avoid the
   // DELETE /unlink route — Strapi's body parser (koa-body) does not parse

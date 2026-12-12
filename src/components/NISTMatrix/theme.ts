@@ -2,7 +2,7 @@
 
 export const ACCENT = '#22d3ee'; // neon cyan accent
 
-// App / page backgrounds (deep space gradient, mirrors rtaf-frontend MITRE)
+// App / page backgrounds (deep space gradient, MITRE ATT&CK Navigator-inspired)
 export const APP_BG = 'linear-gradient(135deg, #020617 0%, #0a0f1f 55%, #000 100%)';
 export const MATRIX_BG = 'linear-gradient(135deg, #020617 0%, #030a1a 55%, #000 100%)';
 

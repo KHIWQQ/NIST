@@ -84,7 +84,7 @@ const ChallengeTagReport: React.FC<Props> = ({
         <button
           onClick={onRefresh}
           disabled={refreshing}
-          title="Reload challenges + tags from rtaf-api"
+          title="Reload challenges + tags from cdod-api"
           style={{
             padding: '7px 16px', fontSize: 11, fontFamily: "'Rajdhani', sans-serif",
             fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase',

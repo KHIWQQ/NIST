@@ -1,15 +1,15 @@
 # NIST API Stage
 
-ไฟล์ทั้งหมดที่ต้องเอาไปใส่ใน `rtaf-api` เพื่อรองรับการแท็ก NIST CSF 2.0 ให้ Challenge
+ไฟล์ทั้งหมดที่ต้องเอาไปใส่ใน `cdod-api` เพื่อรองรับการแท็ก NIST CSF 2.0 ให้ Challenge
 
-โครงสร้างและ pattern mirror ของ `mitre-data` ที่มีอยู่แล้วใน rtaf-api ทุกประการ
+โครงสร้างและ pattern mirror ของ `mitre-data` ที่มีอยู่แล้วใน cdod-api ทุกประการ
 
 ## ภาพรวม
 
-| ไฟล์ใน stage | ปลายทางใน `rtaf-api` | ประเภท |
+| ไฟล์ใน stage | ปลายทางใน `cdod-api` | ประเภท |
 |---|---|---|
 | `nist-data/` ทั้งโฟลเดอร์ | `src/api/nist-data/` | **คัดลอกใหม่ทั้งโฟลเดอร์** |
-| `nahee/nist.csf2.json` | `src/nahee/nist.csf2.json` | **คัดลอกไฟล์ใหม่** |
+| `seed/nist.csf2.json` | `src/seed/nist.csf2.json` | **คัดลอกไฟล์ใหม่** |
 | `patches/challenge-schema.patch.md` | `src/api/challenge/content-types/challenge/schema.json` | **แก้ไฟล์เดิม** (เพิ่ม relation) |
 | `patches/index.ts.patch.md` | `src/index.ts` | **แก้ไฟล์เดิม** (เพิ่ม seed) |
 
@@ -21,16 +21,16 @@
 | `PUT` | `/nist-data/challenge/:challengeDocumentId/link` | `{ nistDocumentIds: string[] }` | ติด tag NIST ให้โจทย์ (replace ทั้งหมด) |
 | `DELETE` | `/nist-data/challenge/:challengeDocumentId/unlink` | `{ nistDocumentIds: string[] }` | ปลด tag NIST ที่ระบุ |
 
-## ขั้นตอน Merge เข้า `rtaf-api`
+## ขั้นตอน Merge เข้า `cdod-api`
 
 ```bash
 # 1. คัดลอกโฟลเดอร์ nist-data ทั้งดุ้น
-cp -r /Users/khiwqq/Documents/Todigi/NIST/api-stage/nist-data \
-      /Users/khiwqq/Documents/Todigi/rtaf-api/src/api/
+cp -r <path-to-this-repo>/api-stage/nist-data \
+      <your-strapi-project>/src/api/
 
 # 2. คัดลอก seed JSON
-cp /Users/khiwqq/Documents/Todigi/NIST/api-stage/nahee/nist.csf2.json \
-   /Users/khiwqq/Documents/Todigi/rtaf-api/src/nahee/
+cp <path-to-this-repo>/api-stage/seed/nist.csf2.json \
+   <your-strapi-project>/src/seed/
 
 # 3. แก้ไฟล์เดิม 2 ที่ (ตาม patch ด้านล่าง)
 #    - src/api/challenge/content-types/challenge/schema.json
@@ -45,7 +45,7 @@ cp /Users/khiwqq/Documents/Todigi/NIST/api-stage/nahee/nist.csf2.json \
 
 ```bash
 # Start Strapi (จะ seed อัตโนมัติครั้งแรก)
-cd /Users/khiwqq/Documents/Todigi/rtaf-api
+cd <your-strapi-project>
 yarn develop
 
 # ทดสอบดึง matrix

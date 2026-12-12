@@ -9,7 +9,7 @@ interface Props {
   onEditTags: (challengeId: number) => void;
 }
 
-// Color per rtaf-api sub_type
+// Color per cdod-api sub_type
 const SUBTYPE_COLOR: Partial<Record<ChallengeSubType, string>> = {
   Web: '#4fc3f7',
   Forensic: '#a78bfa',

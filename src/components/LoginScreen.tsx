@@ -53,7 +53,7 @@ const LoginScreen: React.FC<Props> = ({ onAuthenticated }) => {
         {/* Form */}
         <form onSubmit={handleSubmit} style={{ padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div style={{ fontSize: 10, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#4a6070', marginBottom: 4, fontFamily: "'Share Tech Mono', monospace" }}>
-            // Sign in to rtaf-api
+            // Sign in to cdod-api
           </div>
 
           <div>
@@ -113,7 +113,7 @@ const LoginScreen: React.FC<Props> = ({ onAuthenticated }) => {
             marginTop: 6, fontSize: 9, fontFamily: "'Share Tech Mono', monospace",
             color: '#3a4a5a', letterSpacing: '0.05em', lineHeight: 1.5,
           }}>
-            Auth via rtaf-api · POST /api/auth/local<br />
+            Auth via cdod-api · POST /api/auth/local<br />
             Token stored in localStorage (key: nist.jwt)
           </div>
         </form>

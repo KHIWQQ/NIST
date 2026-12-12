@@ -5,9 +5,9 @@
 ## 1. เพิ่ม import + interface (บน file)
 
 ```diff
- import mitre from "./nahee/mitre.enterprise.json";
- import mitre_ics from "./nahee/mitre.ics.json";
-+import nist from "./nahee/nist.csf2.json";
+ import mitre from "./seed/mitre.enterprise.json";
+ import mitre_ics from "./seed/mitre.ics.json";
++import nist from "./seed/nist.csf2.json";
 
  interface MitreRawItem { ... }
  interface MitreICSRawItem { ... }
